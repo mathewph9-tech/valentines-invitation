@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Invitation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', Arial, sans-serif;
+      background: linear-gradient(135deg, #ff6f91, #ffc75f, #ff9a9e);
+      background-size: 300% 300%;
+      animation: bgMove 8s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+      overflow: hidden;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .card {
+      background: #fff;
+      width: 90%;
+      max-width: 420px;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: popIn 0.8s ease;
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 8px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    h1:active { transform: scale(0.97); }
+    p {
+      font-size: 17px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+    p:hover { color: #ff4d6d; }
+    .hearts {
+      font-size: 22px;
+      margin-bottom: 10px;
+      animation: float 2s infinite ease-in-out;
+      cursor: pointer;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+    img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 15px;
+      object-fit: cover;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    img:hover { transform: scale(1.03); }
+    input, textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid #ffb3c1;
+      font-size: 14px;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .note {
+      font-size: 13px;
+      margin-top: 8px;
+      color: #777;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.95);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 5;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .overlay img {
+      width: 260px;
+      border-radius: 18px;
+      margin-bottom: 15px;
+    }
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hearts" onclick="sparkHearts()">❤️ 💕 💖 💘</div>
+    <h1 id="title" onclick="bounce(this)">Hey You 💌</h1>
+    <p id="message" onclick="wiggle(this)">I was wondering if you’d like to be my Valentine and make this day extra special together.</p>
+    <img id="photo" src="https://via.placeholder.com/400x250" alt="Your Photo" onclick="sparkHearts()" />
+
+    <input type="text" placeholder="Change the title (make it cute)" oninput="updateTitle(this.value)" />
+    <textarea rows="3" placeholder="Write your sweet message here" oninput="updateMessage(this.value)"></textarea>
+    <input type="file" accept="image/*" onchange="updateImage(event)" />
+    <input type="file" accept="audio/*" onchange="updateMusic(event)" />
+
+    <div class="buttons">
+      <button onclick="sayYes()">Yes 💕</button>
+      <button onclick="runAway(this)">No 🙈</button>
+    </div>
+
+    <audio id="music" controls></audio>
+    <div class="note">Tap things. They react. Like magic, but dumber.</div>
+  </div>
+
+  <div class="overlay" id="yesOverlay">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2R4MThzZ2E1dHk3b2U4bHV3bnhhY29oZXk3YThxNjZ3YTZ1cWZpYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JIX9t2j0ZTN9S/giphy.gif" alt="Happy GIF" />
+    <h2>You said YES 💖</h2>
+    <p>Congratulations. You are now officially my Valentine.</p>
+  </div>
+
+  <script>
+    function updateTitle(text) {
+      document.getElementById('title').textContent = text || 'Hey You 💌';
+    }
+    function updateMessage(text) {
+      document.getElementById('message').textContent = text || 'I was wondering if you’d like to be my Valentine and make this day extra special together.';
+    }
+    function updateImage(event) {
+      const file = event.target.files[0];
+      if (file) document.getElementById('photo').src = URL.createObjectURL(file);
+    }
+    function updateMusic(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const audio = document.getElementById('music');
+        audio.src = URL.createObjectURL(file);
+        audio.play();
+      }
+    }
+    function bounce(el) {
+      el.style.transform = 'scale(1.15)';
+      setTimeout(() => el.style.transform = 'scale(1)', 200);
+    }
+    function wiggle(el) {
+      el.style.transform = 'rotate(-2deg)';
+      setTimeout(() => el.style.transform = 'rotate(2deg)', 100);
+      setTimeout(() => el.style.transform = 'rotate(0)', 200);
+    }
+    function runAway(btn) {
+      btn.style.transform = `translate(${Math.random()*120-60}px, ${Math.random()*80-40}px)`;
+    }
+    function sayYes() {
+      document.getElementById('yesOverlay').style.display = 'flex';
+      confettiRain();
+    }
+    function sparkHearts() {
+      for (let i = 0; i < 6; i++) createConfetti('💖');
+    }
+    function confettiRain() {
+      for (let i = 0; i < 40; i++) createConfetti(['❤️','💖','💕','💘'][Math.floor(Math.random()*4)]);
+    }
+    function createConfetti(char) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.textContent = char;
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDuration = 2 + Math.random() * 3 + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  </script>
+</body>
+</html>
